@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../providers/task_provider.dart';
+import '../providers/favorites_provider.dart';
 import '../theme/app_theme.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -10,6 +11,7 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<TaskProvider>();
+    final favorites = context.watch<FavoritesProvider>();
 
     final progress = provider.totalTasks == 0
         ? 0.0
@@ -36,6 +38,19 @@ class HomeScreen extends StatelessWidget {
           const SizedBox(height: 8),
           const Text('Consulta y organiza tus actividades.'),
           const SizedBox(height: 24),
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.star, color: AppTheme.warning),
+              title: const Text('Favoritos guardados'),
+              subtitle: Text(
+                favorites.ready
+                    ? 'Disponibles en la pestaña Favoritos'
+                    : (favorites.error ?? 'Cargando preferencias'),
+              ),
+              trailing: Text(favorites.ready ? '${favorites.count}' : '—'),
+            ),
+          ),
+          const SizedBox(height: 12),
           if (provider.isLoading)
             const Center(child: CircularProgressIndicator())
           else if (provider.error != null) ...[
