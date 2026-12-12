@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../providers/task_provider.dart';
 import '../widgets/task_tile.dart';
+import '../widgets/favorite_button.dart';
 
 class TasksScreen extends StatelessWidget {
   const TasksScreen({super.key});
@@ -30,7 +31,10 @@ class TasksScreen extends StatelessWidget {
           : ListView.builder(
               padding: const EdgeInsets.all(12),
               itemCount: tasks.length,
-              itemBuilder: (_, index) => TaskTile(task: tasks[index]),
+              itemBuilder: (_, index) => TaskTile(
+                task: tasks[index],
+                trailing: FavoriteButton(taskId: tasks[index].id),
+              ),
             ),
     );
   }

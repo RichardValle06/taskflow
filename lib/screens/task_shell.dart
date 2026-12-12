@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'home_screen.dart';
 import 'tasks_screen.dart';
 import 'users_screen.dart';
+import 'favorites_screen.dart';
 
 class TaskShell extends StatefulWidget {
   const TaskShell({super.key});
@@ -17,7 +18,12 @@ class _TaskShellState extends State<TaskShell> {
     return Scaffold(
       body: IndexedStack(
         index: _index,
-        children: const [HomeScreen(), TasksScreen(), UsersScreen()],
+        children: const [
+          HomeScreen(),
+          TasksScreen(),
+          FavoritesScreen(),
+          UsersScreen(),
+        ],
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _index,
@@ -28,7 +34,10 @@ class _TaskShellState extends State<TaskShell> {
             label: 'Inicio',
           ),
           NavigationDestination(icon: Icon(Icons.list_alt), label: 'Tareas'),
-
+          NavigationDestination(
+            icon: Icon(Icons.star_border),
+            label: 'Favoritos',
+          ),
           NavigationDestination(
             icon: Icon(Icons.people_outline),
             label: 'Usuarios',

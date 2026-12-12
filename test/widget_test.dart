@@ -3,14 +3,18 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:taskflow/main.dart';
 import 'package:taskflow/providers/task_provider.dart';
+import 'package:taskflow/providers/favorites_provider.dart';
 
 void main() {
   testWidgets('TaskFlow muestra el panel principal y permite navegar', (
     tester,
   ) async {
     await tester.pumpWidget(
-      ChangeNotifierProvider(
-        create: (_) => TaskProvider(),
+      MultiProvider(
+        providers: [
+          ChangeNotifierProvider(create: (_) => TaskProvider()),
+          ChangeNotifierProvider(create: (_) => FavoritesProvider()),
+        ],
         child: const MyApp(),
       ),
     );

@@ -1,3 +1,5 @@
+import '../widgets/favorite_button.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -14,7 +16,10 @@ class TaskDetailScreen extends StatelessWidget {
     final provider = context.watch<TaskProvider>();
     final user = provider.userFor(task.userId);
     return Scaffold(
-      appBar: AppBar(title: const Text('Detalle de tarea')),
+      appBar: AppBar(
+        title: const Text('Detalle de tarea'),
+        actions: [FavoriteButton(taskId: task.id)],
+      ),
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
