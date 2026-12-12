@@ -1,11 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:taskflow/main.dart';
 import 'package:taskflow/providers/task_provider.dart';
 
 void main() {
-  testWidgets('TaskFlow muestra correctamente el panel principal', (
-    WidgetTester tester,
+  testWidgets('TaskFlow muestra el panel principal y permite navegar', (
+    tester,
   ) async {
     await tester.pumpWidget(
       ChangeNotifierProvider(
@@ -13,11 +14,11 @@ void main() {
         child: const MyApp(),
       ),
     );
-
     expect(find.text('TaskFlow'), findsOneWidget);
     expect(find.text('Panel de control'), findsOneWidget);
     expect(find.text('Total de tareas'), findsOneWidget);
-    expect(find.text('Completadas'), findsOneWidget);
-    expect(find.text('Pendientes'), findsOneWidget);
+    await tester.tap(find.widgetWithText(NavigationDestination, 'Usuarios'));
+    await tester.pumpAndSettle();
+    expect(find.text('No hay usuarios disponibles.'), findsOneWidget);
   });
 }
