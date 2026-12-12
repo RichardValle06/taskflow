@@ -97,3 +97,11 @@ Los cambios se registran mediante commits descriptivos. La publicación, los Pul
 - Git: https://git-scm.com/doc
 
 Se utilizó ChatGPT como apoyo para la configuración del entorno, generación y explicación de código, diagnóstico de errores, scripts de automatización y propuestas de documentación. La implementación se ejecutó y validó en el entorno local mediante los comandos indicados. El estudiante debe revisar esta declaración y completar las pruebas manuales y la colaboración académica antes de entregar.
+
+## Descarga de la aplicacion Android
+
+Version oficial para evaluacion academica - ECOTEC.
+
+- [TaskFlow v1.0.0](https://github.com/RichardValle06/taskflow/releases/tag/v1.0.0)
+- [Descargar APK](https://github.com/RichardValle06/taskflow/releases/download/v1.0.0/app-debug.apk)
+
